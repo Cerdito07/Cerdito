@@ -1,0 +1,39 @@
+name: Publicar instaladores oficiales de Cerdi
+on:
+  push:
+    branches: [instaladores-cerdi-0124]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar, publicar y comprobar cada descarga sin iniciar sesión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r tag digest size latest; do
+            file=Cerdi-Instalador.exe
+            cat export/"$tag"/part-* > "$file"
+            test "$(stat -c%s "$file")" = "$size"
+            echo "$digest  $file" > SHA256SUMS
+            sha256sum -c SHA256SUMS
+            version=${tag#cerdi-v}
+            if [ "$version" = 7 ]; then version=0.7.0; fi
+            notes="Instalador oficial de Cerdi para Windows."
+            if [ "$version" != 0.7.0 ]; then notes="$notes [Notas de parche](https://cerdito07.github.io/Cerdito/cerdi/parches.html#v$version)"; fi
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" "$file" SHA256SUMS --target c16b609bc521be20b3f0bfe911af11bc8f4de10a --title "Cerdi $version" --notes "$notes" --latest="$latest"
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" | jq -e --arg d "sha256:$digest" '.draft==false and .prerelease==false and any(.assets[]; .name=="Cerdi-Instalador.exe" and .digest==$d)'
+            curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file" -o comprobado.exe
+            cmp "$file" comprobado.exe
+            echo "OK $version $digest"
+          done <<'TAGS'
+          cerdi-v0.12.4 80d8a286638bb300d1b2d3b89df434aa2884876bc908fd7c93ae15a697ee8ec3 15555267 true
+          TAGS
+          curl -fsSL --retry 4 "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | jq -e '.tag_name=="cerdi-v0.12.4"'
