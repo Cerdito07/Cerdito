@@ -67,7 +67,7 @@ for(const v of cards){
  v.querySelector('.tag').after(badge);
  const actions=document.createElement('div');actions.className='actions';
  const info=document.createElement('small');
- if(downloads[ver]){const link=document.createElement('a');link.href=downloads[ver];link.textContent='Descargar instalador '+ver;actions.append(link);info.textContent='Descarga oficial para Windows · Sin iniciar sesión'}
+ if(downloads[ver]){const link=document.createElement('a');link.href=downloads[ver];link.textContent='Descargar instalador '+ver;actions.append(link);info.textContent='Descarga oficial para Windows'}
  else info.textContent='Sin instalador verificado para esta versión.';
  actions.append(info);v.querySelector('details').append(actions)
 }
