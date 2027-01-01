@@ -1,0 +1,43 @@
+name: Publicar instaladores oficiales de Cerdi
+on:
+  push:
+    branches: [instaladores-cerdi-0123]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar, publicar y comprobar cada descarga sin iniciar sesión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r tag digest size latest; do
+            file=Cerdi-Instalador.exe
+            cat export/"$tag"/part-* > "$file"
+            test "$(stat -c%s "$file")" = "$size"
+            echo "$digest  $file" > SHA256SUMS
+            sha256sum -c SHA256SUMS
+            version=${tag#cerdi-v}
+            if [ "$version" = 7 ]; then version=0.7.0; fi
+            notes="Instalador oficial de Cerdi para Windows."
+            if [ "$version" != 0.7.0 ]; then notes="$notes [Notas de parche](https://cerdito07.github.io/Cerdito/cerdi/parches.html#v$version)"; fi
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" "$file" SHA256SUMS --target fca49f3e07e55a9b21900ac391aa3b34289a51e7 --title "Cerdi $version" --notes "$notes" --latest="$latest"
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" | jq -e --arg d "sha256:$digest" '.draft==false and .prerelease==false and any(.assets[]; .name=="Cerdi-Instalador.exe" and .digest==$d)'
+            curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file" -o comprobado.exe
+            cmp "$file" comprobado.exe
+            echo "OK $version $digest"
+          done <<'TAGS'
+          cerdi-v7 4a7bd309e5baa2129bc93310cef643a3197984f99a645bae449c13c78ae4230c 16223485 false
+          cerdi-v0.12.0 80f68e136f9eb229edd1352e6398ffd63293b6afa03eb226414b70ad90a9bd4b 15566311 false
+          cerdi-v0.12.1 9dbb14b5ead11b1f06145c89b5d21c93d4badd3eb61e5111fa2ed29ec595dde1 15563910 false
+          cerdi-v0.12.2 edf7e89c781cbbc39b561d1c0bfe462ea210bb6bc7c53167ac769c838017d0d8 15565790 false
+          cerdi-v0.12.3 12454b5643211c1e2be21e2f9a377020372913453f46a6a1c0cea7468b1aac28 15564424 true
+          TAGS
+          curl -fsSL --retry 4 "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | jq -e '.tag_name=="cerdi-v0.12.3"'
