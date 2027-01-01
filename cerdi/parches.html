@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Historial de versiones de Cerdi.">
+<title>Notas de parche</title>
+<style>
+:root{color-scheme:dark;--bg:#141216;--surface:#201c23;--line:#39303c;--text:#f7f1f5;--muted:#c0b3bf;--pink:#efa7c4;--accent:#f4b4cd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:64px 32px 80px}header{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:32px}.brand{color:var(--pink);font-weight:600;letter-spacing:.03em}h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 16px}h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:18px;margin:32px 0 6px}p{margin:8px 0 16px}p.lead{font-size:18px;color:var(--muted);max-width:660px}.version{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;margin-bottom:24px}.version:target{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}.version.current{border-top:3px solid var(--pink)}.tag{display:inline-block;color:var(--pink);font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:10px}ul{padding-left:23px;margin:12px 0}li{margin:8px 0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}nav a{font-size:14px;border:1px solid var(--line);padding:5px 12px;border-radius:20px;text-decoration:none}nav a:hover,nav a:focus-visible{border-color:var(--pink);background:#342831}footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:22px}.past{margin:44px 0 18px;font-size:23px}details summary{cursor:pointer;font-weight:650}details p{color:var(--muted)}@media(max-width:600px){main{padding:32px 16px 48px}.version{padding:22px}h2{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Cerdi</h1>
+<h2>Notas de parche</h2>
+<p class="lead">Un historial de las mejoras de Cerdi desde la primera versión de Cerdi hasta los cambios más recientes de la aplicación.</p>
+<a href="#anteriores">Notas de parche anteriores</a><p><label for="buscar">Buscar cambios</label> <input id="buscar" type="search"></p>
+</header>
+<h2>Versión actual</h2><article class="version current" id="v0.12.1"><details><summary><span class="tag">Cerdi 0.12.1</span><h2>Una pantalla principal más limpia</h2></summary>
+<p>Se elimina el acceso directo a Carpeta por artistas junto a Ajustes y se reajusta el espacio. La herramienta sigue disponible dentro de Ajustes.</p>
+</details></article>
+<h2 class="past">Versiones anteriores</h2>
+<article class="version" id="v0.12.0"><details><summary><span class="tag">Cerdi 0.12.0</span><h2>Unos ajustes más fáciles de usar</h2></summary>
+<p>La nueva versión reorganiza los ajustes sin cambiar la forma de escuchar música. La idea es quitar del medio opciones que no aportaban nada visible y hacer más rápidas las tareas que se usan a diario.</p>
+<h3>Ajustes e identidad</h3>
+<ul>
+<li><strong>Acerca de.</strong> Muestra el nombre y la versión de Cerdi. Las notas se abren en esta página y el enlace al código lleva al repositorio de Cerdi.</li>
+<li><strong>Menos apartados innecesarios.</strong> Almacenamiento y proxy dejan de aparecer en Ajustes; la caché, las sesiones y las preferencias de red se mantienen internamente.</li>
+<li><strong>Una apariencia coherente.</strong> Pelusa Rosa es la opción integrada; puedes seguir instalando tus propios temas desde la carpeta de temas. La barra de título de Cerdi y el icono a color de la bandeja se mantienen sin selector.</li>
+<li><strong>Atajos a tu gusto.</strong> Puedes cambiar las combinaciones de las funciones de la aplicación, añadir otras para las acciones disponibles, borrar las que no utilices o volver a los valores predeterminados. Las combinaciones duplicadas y las reservadas para la edición no se asignan.</li>
+</ul>
+<h3>Carpeta por artistas</h3>
+<p>Ya no necesitas cambiar de página para organizar tu biblioteca. Al pulsar Abrir, los controles se despliegan dentro de Ajustes. Se conservan las fuentes, los filtros y la revisión de las canciones antes de crear o ampliar listas.</p>
+<h3>Personalizar Cerdi y Estudio</h3>
+<ul>
+<li>Los subapartados de personalización permanecen abiertos al desplegar la sección. Nombre y portada incorpora una selección más clara, una vista previa y controles de cambio y restauración.</li>
+<li>Pelusa interactiva utiliza interruptores como el resto de la interfaz y reacciona al cursor, las caricias y la reproducción.</li>
+<li>Cerdi Ambiente aplica temporalmente el color de la portada actual. Al pausar conserva el ambiente; cuando se desactiva recupera el encabezado configurado sin sobrescribirlo.</li>
+<li>Se retiran los modos madrugada y gaming, el fondo de escritorio de Windows, la opción de color automático anterior y el acceso redundante al Estudio desde Ajustes. MilkDrop queda fuera de esta compilación; se conservan las letras y las portadas.</li>
+</ul>
+<h3>Actualizaciones y reproducción</h3>
+<p>El comprobador consulta las versiones publicadas en GitHub. Si hay una nueva, permite descargar y ejecutar el instalador tras verificar su tamaño y su huella SHA-256. El repositorio es privado, por lo que la primera consulta requiere autorizar el acceso de lectura.</p>
+<p>Esta versión parte de Cerdi 11 con su corrección de la sesión de audio de Windows. Se conserva el identificador de instalación para mantener los ajustes y las listas existentes.</p>
+</details></article>
+<article class="version" id="v0.11.0"><details><summary><span class="tag">Cerdi 0.11.0</span><h2>Estudio Cerdi</h2></summary><p>Se incorporaron las mezclas de Fav, los momentos de las canciones, las cápsulas musicales y la vista de vinilo. También llegaron Pelusa interactiva y el ambiente inspirado en la portada. Una revisión posterior corrigió la agrupación de la sesión de audio de Soloist en el mezclador de Windows.</p></details></article>
+<article class="version" id="v0.10.0"><details><summary><span class="tag">Cerdi 0.10.0</span><h2>Ajustes por categorías</h2></summary><p>Los ajustes pasaron a organizarse en cuatro categorías con apartados plegables. La búsqueda empezó a desplegar los resultados que coincidían con lo escrito.</p></details></article>
+<article class="version" id="v0.9.0"><details><summary><span class="tag">Cerdi 0.9.0</span><h2>Una biblioteca más personal</h2></summary><p>La personalización se integró en Ajustes, se retiró el minirreproductor y la colección de canciones favoritas pasó a llamarse Fav.</p></details></article>
+<article class="version" id="v0.8.0"><details><summary><span class="tag">Cerdi 0.8.0</span><h2>Organización por artistas</h2></summary><p>La herramienta de artistas recibió su propia página, con revisión de canciones antes de crear o ampliar listas. Se retiró el resumen de escuchas y su registro separado.</p></details></article>
+<article class="version" id="v0.7.0"><details><summary><span class="tag">Cerdi 0.7.0</span><h2>Personalización por perfil</h2></summary><p>Se añadió la carpeta local Artistas, la personalización por cuenta y un canal privado de actualizaciones.</p></details></article>
+<article class="version" id="v0.6.0"><details><summary><span class="tag">Cerdi 0.6.0</span><h2>El inicio de Pelusa</h2></summary><p>Se introdujeron el fondo y los controles de Pelusa, junto con la organización de las canciones cargadas.</p></details></article>
+<nav id="anteriores" aria-label="Versiones anteriores">
+<a href="#v0.12.1">0.12.1</a><a href="#v0.12.0">0.12.0</a><a href="#v0.11.0">0.11.0</a><a href="#v0.10.0">0.10.0</a><a href="#v0.9.0">0.9.0</a><a href="#v0.8.0">0.8.0</a><a href="#v0.7.0">0.7.0</a><a href="#v0.6.0">0.6.0</a>
+</nav><p><a href="#">Volver arriba</a></p><footer>Cerdi · alexhvr07. El proyecto incorpora componentes de Spotifast, distribuidos bajo licencia MIT.</footer>
+</main>
+<script>document.querySelector("#buscar").addEventListener("input",e=>{for(const a of document.querySelectorAll(".version"))a.hidden=!a.textContent.toLowerCase().includes(e.target.value.toLowerCase())});function abrir(){const a=document.getElementById(location.hash.slice(1));if(a?.querySelector("details"))a.querySelector("details").open=true}window.addEventListener("hashchange",abrir);abrir();</script></body>
+</html>
